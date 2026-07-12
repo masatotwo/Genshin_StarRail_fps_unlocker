@@ -866,7 +866,7 @@ static bool WriteConfig(int fps)
 
 static bool RegGetpath()
 {
-    wprintf_s(L"\n Config Not Found !\n 配置文件未发现\n try read reg info\n 尝试读取启动器注册表配置...\n ......");
+    wprintf_s(L"\n Config Not Found !\n 設定ファイルが見つかりません\n try read reg info\n レジストリから設定を取得中...\n ......");
     //尝试从注册表获取游戏路径
     const DWORD szPathlength = 0x10000;
     wchar_t* szPath = (wchar_t*)VirtualAlloc_Internal(0, szPathlength, PAGE_READWRITE);
@@ -1075,8 +1075,7 @@ static bool RegGetpath()
                 }
                 case 0x3:
                 {
-                    ret = MessageBoxW_Internal(L"Both CN and Global version registry keys found! Please select the version you want to launch. \
-                            \n注册表内有两个版本的启动器，请选择游戏服务器版本\nClick Yes to CN Ver, No to Global Ver\n点“是”使用国服，点“否“使用国际服", L"Version Selection", MB_ICONQUESTION | MB_YESNO);
+                    ret = MessageBoxW_Internal(L"Both CN and Global version registry keys found! Please select the version you want to launch. \n両方のバージョンのレジストリキーが見つかりました\nClick Yes to CN Ver, No to Global Ver\nはい=中国版、いいえ=グローバル版", L"Version Selection", MB_ICONQUESTION | MB_YESNO);
                     if (ret == 8)
                     {
                         ver_region = 0x1; //CN
@@ -1188,7 +1187,7 @@ static bool LoadConfig()
         wprintf_s(L"Load config failed!");
         if (!RegGetpath())
         {
-            wprintf_s(L"\n Search Game Path failed! Don't close this window and Try manually boot game \n 获取启动器注册表配置失败，请手动启动游戏获取路径\n");
+            wprintf_s(L"\n Search Game Path failed! Don't close this window and Try manually boot game \n このウィンドウを閉じず、ゲームを手動で起動してください\n");
 
         __loadconfig:
             if (!ProcessGetpath())
@@ -1226,7 +1225,7 @@ static bool LoadConfig()
     {
         if (GetFileAttributesW(GenGamePath.c_str()) == INVALID_FILE_ATTRIBUTES)
         {
-            wprintf_s(L"\n Genshin Path Error!\n Plase open Genshin to set game path.\n 路径错误，请手动打开原神来设置游戏路径 \n");
+            wprintf_s(L"\n Genshin Path Error!\n Plase open Genshin to set game path.\n パスエラー。原神を起動するとパスが自動設定されます \n");
             goto __loadconfig;
         }
 		GamePath = GenGamePath;
@@ -1235,7 +1234,7 @@ static bool LoadConfig()
     {
         if (GetFileAttributesW(HKSRGamePath.c_str()) == INVALID_FILE_ATTRIBUTES)
         {
-            wprintf_s(L"\n HKSR Path Error!\n Plase open StarRail to set game path.\n 路径错误，请手动打开崩铁来设置游戏路径 \n");
+            wprintf_s(L"\n HKSR Path Error!\n Plase open StarRail to set game path.\n パスエラー。スターレイルを起動するとパスが自動設定されます \n");
             goto __loadconfig;
         }
 		GamePath = HKSRGamePath;
@@ -1340,7 +1339,7 @@ static bool Init_Game_boot_arg(Boot_arg* arg)
         }
         else
         {
-            Show_Error_Msg(L"参数错误 \nArguments error ( unlocker.exe -[game] -[game argv] ..... ) \n");
+            Show_Error_Msg(L"引数エラー \nArguments error ( unlocker.exe -[game] -[game argv] ..... ) \n");
             return 0;
         }
         if (argNum > _game_argc_start)
@@ -1369,7 +1368,7 @@ static bool Init_Game_boot_arg(Boot_arg* arg)
     }
     else
     {
-        DWORD gtype = MessageBoxW_Internal(L"Genshin click yes ,StarRail click no ,Cancel to Quit \n启动原神选是，崩铁选否，取消退出 \n", L"GameSelect ", 0x23);
+        DWORD gtype = MessageBoxW_Internal(L"Genshin click yes ,StarRail click no ,Cancel to Quit \n原神=はい、スターレイル=いいえ、キャンセル=終了 \n", L"GameSelect ", 0x23);
         if (gtype == 3)
         {
             return 0;
@@ -1925,7 +1924,7 @@ int main(/*int argc, char** argvA*/void)
         Show_Error_Msg(L"Get Console HWND Failed!");
     }
     
-    wprintf_s(L"FPS unlocker 2.9.4\n\nThis program is OpenSource in this link\n https://github.com/winTEuser/Genshin_StarRail_fps_unlocker \n这个程序开源,链接如上\n\nNTKver: %u\nNTDLLver: %u\n", (uint32_t)*(uint16_t*)(0x7FFE0260), ParseOSBuildBumber());
+    wprintf_s(L"FPS unlocker 2.9.4\n\nThis program is OpenSource in this link\n https://github.com/winTEuser/Genshin_StarRail_fps_unlocker \nオープンソース・無料配布\n\nNTKver: %u\nNTDLLver: %u\n", (uint32_t)*(uint16_t*)(0x7FFE0260), ParseOSBuildBumber());
 
     if (NTSTATUS r = init_API())
     {
@@ -1949,7 +1948,7 @@ int main(/*int argc, char** argvA*/void)
     wprintf_s(L"\nGamePath: %s \n\n", GamePath.c_str());
     if(isGenshin == 0)
     {
-        wprintf_s(L"When V-sync is opened, you need open setting then quit to apply change in StarRail.\n当垂直同步开启时解锁帧率需要进设置界面再退出才可应用\n");
+        wprintf_s(L"When V-sync is opened, you need open setting then quit to apply change in StarRail.\n垂直同期ON時は設定画面を開いて閉じると変更が適用されます\n");
     }
 
     {
@@ -1957,7 +1956,7 @@ int main(/*int argc, char** argvA*/void)
         DWORD pid = GetPID(procname->c_str());
         if (pid)
         {
-            int state = MessageBoxW_Internal(L"Game has being running! \n游戏已在运行！\nYou can click Yes to auto close game or click Cancel to manually close. \n点击确定自动关闭游戏或手动关闭游戏后点取消\n", L"Error", 0x11);
+            int state = MessageBoxW_Internal(L"Game has being running! \nゲームが実行中です！\nYou can click Yes to auto close game or click Cancel to manually close. \nはい=自動終了、キャンセル=手動で終了\n", L"Error", 0x11);
             if (state == 6)
             {
                 HANDLE tempHandle = OpenProcess_Internal(PROCESS_TERMINATE | SYNCHRONIZE, pid);
@@ -2451,7 +2450,7 @@ __Continue:
 
     if(!AutoExit)
     {
-        wprintf_s(L"Use ↑ ↓ ← → key to change fps limted\n使用键盘上的方向键调节帧率限制\n\n\n  UpKey : +20\n  DownKey : -20\n  LeftKey : -2\n  RightKey : +2\n\n");
+        wprintf_s(L"Use ↑ ↓ ← → key to change fps limted\n方向キーでFPS上限を調整\n\n\n  UpKey : +20\n  DownKey : -20\n  LeftKey : -2\n  RightKey : +2\n\n");
 
         // 创建printf线程
         HANDLE hdisplay = CreateRemoteThreadEx_Internal((HANDLE)-1, 0, Thread_display, 0);
